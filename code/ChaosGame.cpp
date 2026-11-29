@@ -72,6 +72,7 @@ void resetChaosGame(vector<Vector2f>& vertices, vector<Vector2f>& points, bool& 
     cout << "game reset!\n" << endl;
 }
 
+// function to output coordinates of left click - Jason
 void printClick(Event e)
 {
     cout << "the left button was pressed" << std::endl;

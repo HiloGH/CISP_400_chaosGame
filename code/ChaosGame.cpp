@@ -29,6 +29,19 @@ int main()
 	vector<Vector2f> vertices;
 	vector<Vector2f> points;
 
+	//font setup -Jason
+	Font font;
+	if (!font.loadFromFile("fonts/ARIAL.TTF"))
+	{
+    	throw runtime_error("font didn't load :/");
+	}
+	
+	Text prompt;
+	prompt.setFont(font);
+	prompt.setString("Click four points anywhere in this window. The first three will be the vertices of a triangle, and the fourth will begin the Chaos Game.");
+	prompt.setCharacterSize(24);
+	prompt.setFillColor(Color::White);	
+
 	while (window.isOpen())	//running constantly; every frame.
 	{
 		/*
@@ -59,7 +72,7 @@ int main()
 						///push back to points vector
 						points.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));
 						printClick(event);
-						cout << "fourth click! ^" << endl;
+						cout << "^ fourth click!" << endl;
 				    }
 				}
 		    }
@@ -93,6 +106,7 @@ int main()
 		****************************************
 		*/
 		window.clear();
+		window.draw(prompt);
 		for(int i = 0; i < vertices.size(); i++)
 		{
 		    RectangleShape rect(Vector2f(10,10));
@@ -117,7 +131,7 @@ int main()
 }
 
 void printClick(Event e) {
-	std::cout << "the left button was pressed"  << std::endl;
-	std::cout << "mouse x: " << e.mouseButton.x << std::endl;
-	std::cout << "mouse y: " << e.mouseButton.y << std::endl;
+	cout << "the left button was pressed"  << std::endl;
+	cout << "mouse x: " << e.mouseButton.x << std::endl;
+	cout << "mouse y: " << e.mouseButton.y << std::endl;
 }
